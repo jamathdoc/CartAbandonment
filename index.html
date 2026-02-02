@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart Abandonment Dashboard</title>
+    <link rel="stylesheet" href="cart.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <header class="dashboard-header">
+        <div class="header-left">
+          <div class="logo">
+            <i class="fas fa-shopping-cart"></i>
+          </div>
+          <div class="header-text">
+            <h1>Cart Recovery Dashboard</h1>
+            <p class="subtitle">Recover lost revenue from abandoned carts</p>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="recovery-rate">
+            <div class="rate-value">32.5%</div>
+            <div class="rate-label">Recovery Rate</div>
+          </div>
+          <div class="potential-revenue">
+            <div class="revenue-value">$8,420</div>
+            <div class="revenue-label">Potential Revenue</div>
+          </div>
+          <button class="btn-campaign">
+            <i class="fas fa-rocket"></i> New Campaign
+          </button>
+        </div>
+      </header>
+
+      <div class="dashboard-stats">
+        <div class="stat-card">
+          <div
+            class="stat-icon"
+            style="background-color: rgba(139, 92, 246, 0.1); color: #8b5cf6"
+          >
+            <i class="fas fa-cart-arrow-down"></i>
+          </div>
+          <div class="stat-details">
+            <div class="stat-value">147</div>
+            <div class="stat-label">Abandoned Carts</div>
+            <div class="stat-change positive">
+              <i class="fas fa-arrow-up"></i> 12% from last week
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div
+            class="stat-icon"
+            style="background-color: rgba(34, 197, 94, 0.1); color: #22c55e"
+          >
+            <i class="fas fa-envelope-open-text"></i>
+          </div>
+          <div class="stat-details">
+            <div class="stat-value">68</div>
+            <div class="stat-label">Recovered Carts</div>
+            <div class="stat-change positive">
+              <i class="fas fa-arrow-up"></i> 8% from last week
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div
+            class="stat-icon"
+            style="background-color: rgba(239, 68, 68, 0.1); color: #ef4444"
+          >
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="stat-details">
+            <div class="stat-value">24h</div>
+            <div class="stat-label">Avg. Time to Abandon</div>
+            <div class="stat-change negative">
+              <i class="fas fa-arrow-down"></i> 5% from last week
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div
+            class="stat-icon"
+            style="background-color: rgba(245, 158, 11, 0.1); color: #f59e0b"
+          >
+            <i class="fas fa-dollar-sign"></i>
+          </div>
+          <div class="stat-details">
+            <div class="stat-value">$142</div>
+            <div class="stat-label">Avg. Cart Value</div>
+            <div class="stat-change positive">
+              <i class="fas fa-arrow-up"></i> 15% from last week
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-content">
+        <main class="main-content">
+          <div class="content-section">
+            <div class="section-header">
+              <h2>Abandoned Carts</h2>
+              <div class="section-actions">
+                <div class="date-range">
+                  <i class="fas fa-calendar-alt"></i>
+                  <span>Last 30 Days</span>
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+                <button class="btn-export">
+                  <i class="fas fa-file-export"></i> Export
+                </button>
+              </div>
+            </div>
+
+            <div class="filters-bar">
+              <div class="filter-group">
+                <span class="filter-label">Filter by:</span>
+                <button class="filter-btn active">All</button>
+                <button class="filter-btn">High Value</button>
+                <button class="filter-btn">No Recovery Attempt</button>
+                <button class="filter-btn">Multiple Items</button>
+              </div>
+              <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input
+                  type="text"
+                  placeholder="Search customers or products..."
+                />
+              </div>
+            </div>
+
+            <div class="table-container">
+              <table class="abandoned-carts-table">
+                <thead>
+                  <tr>
+                    <th>
+                      <input type="checkbox" id="select-all" />
+                    </th>
+                    <th>Customer</th>
+                    <th>Products</th>
+                    <th>Cart Value</th>
+                    <th>Abandoned Time</th>
+                    <th>Recovery Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="cart-item high-value">
+                    <td>
+                      <input type="checkbox" />
+                    </td>
+                    <td>
+                      <div class="customer-cell">
+                        <img
+                          src="https://randomuser.me/api/portraits/women/32.jpg"
+                          alt="Customer"
+                        />
+                        <div class="customer-info">
+                          <div class="customer-name">Jennifer Parker</div>
+                          <div class="customer-contact">
+                            <i class="fas fa-envelope"></i> jennifer.p@email.com
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="products-cell">
+                        <div class="product-images">
+                          <img
+                            src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=100&h=100&fit=crop"
+                            alt="Product"
+                          />
+                          <img
+                            src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w-100&h=100&fit=crop"
+                            alt="Product"
+                          />
+                          <span class="more-count">+2</span>
+                        </div>
+                        <div class="product-names">
+                          Wireless Headphones, Smart Watch, Phone Case, Charger
+                        </div>
+                      </div>
+                    </td>
+                    <td class="cart-value">$428.99</td>
+                    <td>
+                      <div class="time-cell">
+                        <div class="time-ago">2 hours ago</div>
+                        <div class="exact-time">Oct 15, 1:30 PM</div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="recovery-status">
+                        <span class="status-tag not-attempted"
+                          >Not Attempted</span
+                        >
+                        <div class="status-note">No email sent</div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="action-buttons">
+                        <button
+                          class="action-btn send-email"
+                          title="Send Recovery Email"
+                        >
+                          <i class="fas fa-paper-plane"></i>
+                        </button>
+                        <button
+                          class="action-btn view-details"
+                          title="View Details"
+                        >
+                          <i class="fas fa-eye"></i>
+                        </button>
+                        <button
+                          class="action-btn more-actions"
+                          title="More Actions"
+                        >
+                          <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="cart-item">
+                    <td>
+                      <input type="checkbox" />
+                    </td>
+                    <td>
+                      <div class="customer-cell">
+                        <img
+                          src="https://randomuser.me/api/portraits/men/54.jpg"
+                          alt="Customer"
+                        />
+                        <div class="customer-info">
+                          <div class="customer-name">Robert Johnson</div>
+                          <div class="customer-contact">
+                            <i class="fas fa-phone"></i> +1 (555) 234-5678
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="products-cell">
+                        <div class="product-images">
+                          <img
+                            src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=100&h=100&fit=crop"
+                            alt="Product"
+                          />
+                        </div>
+                        <div class="product-names">Smart Watch Series 5</div>
+                      </div>
+                    </td>
+                    <td class="cart-value">$249.99</td>
+                    <td>
+                      <div class="time-cell">
+                        <div class="time-ago">5 hours ago</div>
+                        <div class="exact-time">Oct 15, 10:45 AM</div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="recovery-status">
+                        <span class="status-tag email-sent">Email Sent</span>
+                        <div class="status-note">
+                          1st reminder sent 1 hour ago
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="action-buttons">
+                        <button class="action-btn send-sms" title="Send SMS">
+                          <i class="fas fa-sms"></i>
+                        </button>
+                        <button
+                          class="action-btn view-details"
+                          title="View Details"
+                        >
+                          <i class="fas fa-eye"></i>
+                        </button>
+                        <button
+                          class="action-btn more-actions"
+                          title="More Actions"
+                        >
+                          <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="cart-item recovered">
+                    <td>
+                      <input type="checkbox" />
+                    </td>
+                    <td>
+                      <div class="customer-cell">
+                        <img
+                          src="https://randomuser.me/api/portraits/women/67.jpg"
+                          alt="Customer"
+                        />
+                        <div class="customer-info">
+                          <div class="customer-name">Amanda Lee</div>
+                          <div class="customer-contact">
+                            <i class="fas fa-envelope"></i> amanda.lee@email.com
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="products-cell">
+                        <div class="product-images">
+                          <img
+                            src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100&h=100&fit=crop"
+                            alt="Product"
+                          />
+                          <img
+                            src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=100&h=100&fit=crop"
+                            alt="Product"
+                          />
+                        </div>
+                        <div class="product-names">
+                          Running Shoes, Sportswear Set
+                        </div>
+                      </div>
+                    </td>
+                    <td class="cart-value">$187.50</td>
+                    <td>
+                      <div class="time-cell">
+                        <div class="time-ago">1 day ago</div>
+                        <div class="exact-time">Oct 14, 3:20 PM</div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="recovery-status">
+                        <span class="status-tag recovered">Recovered</span>
+                        <div class="status-note">
+                          Converted 8 hours after email
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="action-buttons">
+                        <button
+                          class="action-btn view-order"
+                          title="View Order"
+                        >
+                          <i class="fas fa-receipt"></i>
+                        </button>
+                        <button
+                          class="action-btn view-details"
+                          title="View Details"
+                        >
+                          <i class="fas fa-eye"></i>
+                        </button>
+                        <button
+                          class="action-btn more-actions"
+                          title="More Actions"
+                        >
+                          <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="cart-item">
+                    <td>
+                      <input type="checkbox" />
+                    </td>
+                    <td>
+                      <div class="customer-cell">
+                        <img
+                          src="https://randomuser.me/api/portraits/men/22.jpg"
+                          alt="Customer"
+                        />
+                        <div class="customer-info">
+                          <div class="customer-name">Michael Brown</div>
+                          <div class="customer-contact">
+                            <i class="fas fa-envelope"></i> michael.b@email.com
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="products-cell">
+                        <div class="product-images">
+                          <img
+                            src="https://images.unsplash.com/photo-1504274066651-8d31a536b11a?w=100&h=100&fit=crop"
+                            alt="Product"
+                          />
+                        </div>
+                        <div class="product-names">Laptop Backpack</div>
+                      </div>
+                    </td>
+                    <td class="cart-value">$89.99</td>
+                    <td>
+                      <div class="time-cell">
+                        <div class="time-ago">2 days ago</div>
+                        <div class="exact-time">Oct 13, 11:15 AM</div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="recovery-status">
+                        <span class="status-tag failed">Failed</span>
+                        <div class="status-note">
+                          2 emails sent, no response
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="action-buttons">
+                        <button
+                          class="action-btn retry-email"
+                          title="Retry Email"
+                        >
+                          <i class="fas fa-redo"></i>
+                        </button>
+                        <button
+                          class="action-btn view-details"
+                          title="View Details"
+                        >
+                          <i class="fas fa-eye"></i>
+                        </button>
+                        <button
+                          class="action-btn more-actions"
+                          title="More Actions"
+                        >
+                          <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="cart-item high-value">
+                    <td>
+                      <input type="checkbox" />
+                    </td>
+                    <td>
+                      <div class="customer-cell">
+                        <img
+                          src="https://randomuser.me/api/portraits/women/45.jpg"
+                          alt="Customer"
+                        />
+                        <div class="customer-info">
+                          <div class="customer-name">Sarah Wilson</div>
+                          <div class="customer-contact">
+                            <i class="fas fa-envelope"></i> sarah.w@email.com
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="products-cell">
+                        <div class="product-images">
+                          <img
+                            src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=100&h=100&fit=crop"
+                            alt="Product"
+                          />
+                          <img
+                            src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=100&h=100&fit=crop"
+                            alt="Product"
+                          />
+                          <img
+                            src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=100&h=100&fit=crop"
+                            alt="Product"
+                          />
+                        </div>
+                        <div class="product-names">
+                          Smartphone, Wireless Earbuds, Smart Watch
+                        </div>
+                      </div>
+                    </td>
+                    <td class="cart-value">$956.75</td>
+                    <td>
+                      <div class="time-cell">
+                        <div class="time-ago">3 days ago</div>
+                        <div class="exact-time">Oct 12, 5:45 PM</div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="recovery-status">
+                        <span class="status-tag email-sent">Email Sent</span>
+                        <div class="status-note">2nd reminder sent today</div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="action-buttons">
+                        <button
+                          class="action-btn send-call"
+                          title="Schedule Call"
+                        >
+                          <i class="fas fa-phone"></i>
+                        </button>
+                        <button
+                          class="action-btn view-details"
+                          title="View Details"
+                        >
+                          <i class="fas fa-eye"></i>
+                        </button>
+                        <button
+                          class="action-btn more-actions"
+                          title="More Actions"
+                        >
+                          <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-footer">
+              <div class="selected-count">
+                <span id="selected-items">0</span> items selected
+              </div>
+              <div class="bulk-actions">
+                <button class="bulk-action-btn">
+                  <i class="fas fa-paper-plane"></i> Send Recovery Emails
+                </button>
+                <button class="bulk-action-btn">
+                  <i class="fas fa-tags"></i> Apply Discount
+                </button>
+                <button class="bulk-action-btn">
+                  <i class="fas fa-trash"></i> Remove Selected
+                </button>
+              </div>
+              <div class="pagination">
+                <button class="page-btn disabled">
+                  <i class="fas fa-chevron-left"></i>
+                </button>
+                <span class="page-numbers">
+                  <button class="page-btn active">1</button>
+                  <button class="page-btn">2</button>
+                  <button class="page-btn">3</button>
+                  <span>...</span>
+                  <button class="page-btn">8</button>
+                </span>
+                <button class="page-btn">
+                  <i class="fas fa-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <aside class="sidebar">
+          <div class="sidebar-section">
+            <h3>Recovery Strategies</h3>
+            <div class="strategy-list">
+              <div class="strategy-item">
+                <div class="strategy-icon">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div class="strategy-details">
+                  <h4>Email Reminder</h4>
+                  <p>Send automated email 1 hour after abandonment</p>
+                  <div class="strategy-stats">
+                    <span class="stat"
+                      ><i class="fas fa-percentage"></i> 25% success rate</span
+                    >
+                    <span class="stat"
+                      ><i class="fas fa-envelope-open"></i> 68% open rate</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="strategy-item">
+                <div class="strategy-icon">
+                  <i class="fas fa-sms"></i>
+                </div>
+                <div class="strategy-details">
+                  <h4>SMS Notification</h4>
+                  <p>Send SMS 24 hours after abandonment</p>
+                  <div class="strategy-stats">
+                    <span class="stat"
+                      ><i class="fas fa-percentage"></i> 35% success rate</span
+                    >
+                    <span class="stat"
+                      ><i class="fas fa-eye"></i> 92% open rate</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="strategy-item">
+                <div class="strategy-icon">
+                  <i class="fas fa-tag"></i>
+                </div>
+                <div class="strategy-details">
+                  <h4>Discount Offer</h4>
+                  <p>Offer 10% discount after 48 hours</p>
+                  <div class="strategy-stats">
+                    <span class="stat"
+                      ><i class="fas fa-percentage"></i> 42% success rate</span
+                    >
+                    <span class="stat"
+                      ><i class="fas fa-dollar-sign"></i> Avg. discount:
+                      $12.50</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn-new-strategy">
+              <i class="fas fa-plus-circle"></i> Create New Strategy
+            </button>
+          </div>
+
+          <div class="sidebar-section">
+            <h3>Top Abandoned Products</h3>
+            <div class="product-ranking">
+              <div class="product-rank">
+                <div class="rank-number">1</div>
+                <div class="product-info">
+                  <div class="product-name">Wireless Headphones Pro</div>
+                  <div class="product-stats">Abandoned 42 times • $199.99</div>
+                </div>
+                <div class="recovery-rate">38%</div>
+              </div>
+
+              <div class="product-rank">
+                <div class="rank-number">2</div>
+                <div class="product-info">
+                  <div class="product-name">Smart Watch Series 5</div>
+                  <div class="product-stats">Abandoned 35 times • $249.99</div>
+                </div>
+                <div class="recovery-rate">45%</div>
+              </div>
+
+              <div class="product-rank">
+                <div class="rank-number">3</div>
+                <div class="product-info">
+                  <div class="product-name">Premium Laptop Backpack</div>
+                  <div class="product-stats">Abandoned 28 times • $89.99</div>
+                </div>
+                <div class="recovery-rate">52%</div>
+              </div>
+
+              <div class="product-rank">
+                <div class="rank-number">4</div>
+                <div class="product-info">
+                  <div class="product-name">Phone Case - Premium</div>
+                  <div class="product-stats">Abandoned 25 times • $34.99</div>
+                </div>
+                <div class="recovery-rate">61%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-section">
+            <h3>Recofficiency by Time</h3>
+            <div class="time-efficiency">
+              <div class="time-slot">
+                <div class="time-label">Within 1 hour</div>
+                <div class="time-bar">
+                  <div
+                    class="bar-fill"
+                    style="width: 42%; background-color: #22c55e"
+                  ></div>
+                </div>
+                <div class="time-percent">42%</div>
+              </div>
+
+              <div class="time-slot">
+                <div class="time-label">1-24 hours</div>
+                <div class="time-bar">
+                  <div
+                    class="bar-fill"
+                    style="width: 28%; background-color: #f59e0b"
+                  ></div>
+                </div>
+                <div class="time-percent">28%</div>
+              </div>
+
+              <div class="time-slot">
+                <div class="time-label">1-3 days</div>
+                <div class="time-bar">
+                  <div
+                    class="bar-fill"
+                    style="width: 18%; background-color: #ef4444"
+                  ></div>
+                </div>
+                <div class="time-percent">18%</div>
+              </div>
+
+              <div class="time-slot">
+                <div class="time-label">3+ days</div>
+                <div class="time-bar">
+                  <div
+                    class="bar-fill"
+                    style="width: 12%; background-color: #94a3b8"
+                  ></div>
+                </div>
+                <div class="time-percent">12%</div>
+              </div>
+            </div>
+            <p class="efficiency-note">
+              The sooner you reach out, the higher the recovery rate.
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="dashboard-footer">
+        <p>
+          Cart Abandonment Dashboard • Using AI-powered recovery suggestions •
+          Last updated: Today, 11:30 AM
+        </p>
+        <div class="footer-links">
+          <a href="#"><i class="fas fa-question-circle"></i> Help Center</a>
+          <a href="#"><i class="fas fa-chart-bar"></i> Analytics</a>
+          <a href="#"><i class="fas fa-cog"></i> Settings</a>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      // Interactive functionality for cart abandonment dashboard
+      document.addEventListener("DOMContentLoaded", function () {
+        // Checkbox functionality
+        const selectAllCheckbox = document.getElementById("select-all");
+        const itemCheckboxes = document.querySelectorAll(
+          '.cart-item input[type="checkbox"]',
+        );
+        const selectedCount = document.getElementById("selected-items");
+
+        selectAllCheckbox.addEventListener("change", function () {
+          const isChecked = this.checked;
+          itemCheckboxes.forEach((checkbox) => {
+            checkbox.checked = isChecked;
+          });
+          updateSelectedCount();
+        });
+
+        itemCheckboxes.forEach((checkbox) => {
+          checkbox.addEventListener("change", function () {
+            updateSelectedCount();
+
+            // Update select all checkbox state
+            const allChecked = Array.from(itemCheckboxes).every(
+              (cb) => cb.checked,
+            );
+            const anyChecked = Array.from(itemCheckboxes).some(
+              (cb) => cb.checked,
+            );
+
+            selectAllCheckbox.checked = allChecked;
+            selectAllCheckbox.indeterminate = anyChecked && !allChecked;
+          });
+        });
+
+        function updateSelectedCount() {
+          const checkedCount = Array.from(itemCheckboxes).filter(
+            (cb) => cb.checked,
+          ).length;
+          selectedCount.textContent = checkedCount;
+        }
+
+        // Action buttons
+        const actionButtons = document.querySelectorAll(".action-btn");
+        actionButtons.forEach((button) => {
+          button.addEventListener("click", function () {
+            const parentRow = this.closest(".cart-item");
+            const customerName =
+              parentRow.querySelector(".customer-name").textContent;
+
+            // Different actions based on button type
+            if (this.classList.contains("send-email")) {
+              alert(`Sending recovery email to ${customerName}`);
+            } else if (this.classList.contains("view-details")) {
+              alert(`Showing details for ${customerName}'s abandoned cart`);
+            } else if (this.classList.contains("send-sms")) {
+              alert(`Sending SMS to ${customerName}`);
+            }
+            // ... other actions
+          });
+        });
+
+        // Filter buttons
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        filterButtons.forEach((button) => {
+          button.addEventListener("click", function () {
+            filterButtons.forEach((btn) => btn.classList.remove("active"));
+            this.classList.add("active");
+
+            const filterType = this.textContent;
+            console.log(`Applying filter: ${filterType}`);
+          });
+        });
+
+        // Page buttons
+        const pageButtons = document.querySelectorAll(
+          ".page-btn:not(.disabled)",
+        );
+        pageButtons.forEach((button) => {
+          button.addEventListener("click", function () {
+            if (
+              !this.classList.contains("active") &&
+              !this.classList.contains("disabled")
+            ) {
+              document
+                .querySelectorAll(".page-btn")
+                .forEach((btn) => btn.classList.remove("active"));
+              this.classList.add("active");
+              console.log(`Navigating to page ${this.textContent}`);
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
